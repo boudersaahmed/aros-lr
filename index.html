@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AROS literature reviews</title>
+<meta name="claude:search" content="A journal-style app, white page with black serif type and one vermilion accent, in English or Arabic with light and dark modes, for running literature review articles aimed at high-tier journals. It shows the current article, an eleven-stage pipeline where each stage lists its lead, engine, tools, AI models and a copyable template, the review question, sources with checked DOIs, a Drive folder for full-text uploads, every tool and connector, and the Claude and ChatGPT sync log.">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Source+Sans+3:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--ink2:#4a4a4a;--ink3:#767676;--rule:#141414;--sep:#dcdcdc;--field:#f4f4f2;--acc:#d63a24;--acc2:#1f3a5f;--ok:#2d6a4f;--warn:#9a5a00;--bad:#b3261e;--serif:Newsreader,Georgia,"Times New Roman",serif;--sans:"Source Sans 3",system-ui,sans-serif}
+:root[data-mode=dark]{color-scheme:dark;--bg:#121212;--ink:#ededea;--ink2:#b9b9b4;--ink3:#8d8d88;--rule:#ededea;--sep:#2e2e2c;--field:#1c1c1b;--acc:#ff6a52;--acc2:#9bb6e0;--ok:#7fc8a5;--warn:#e7b064;--bad:#ff8a7a}
+:root[data-mode=amoled]{color-scheme:dark;--bg:#000;--ink:#ededea;--ink2:#b9b9b4;--ink3:#8d8d88;--rule:#ededea;--sep:#262626;--field:#0d0d0d;--acc:#ff6a52;--acc2:#9bb6e0;--ok:#7fc8a5;--warn:#e7b064;--bad:#ff8a7a}
+html[dir=rtl]{--serif:"Noto Naskh Arabic",Newsreader,serif;--sans:"IBM Plex Sans Arabic","Source Sans 3",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{max-width:100%;overflow-x:clip}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+.i{width:20px;height:20px;flex:none;display:inline-block;vertical-align:middle}
+.i path[opacity]{opacity:0}
+.i.s{width:16px;height:16px}
+html[dir=rtl] .flip{transform:scaleX(-1)}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.muted{color:var(--ink2)}.faint{color:var(--ink3)}
+.g{background:var(--bg);border-top:1px solid var(--rule)}
+.pad{padding:16px 0}
+.press:active{opacity:.7}
+/* masthead */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;background:var(--bg);border-bottom:3px double var(--rule)}
+.top .t2{flex:1}
+.top h1{font:600 21px/1.15 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sub{font-size:13px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.round{width:44px;height:44px;display:grid;place-items:center;flex:none;border:1px solid var(--sep);border-radius:2px}
+.me{display:none}
+main{width:100%;max-width:860px;margin:0 auto;padding:18px 16px calc(96px + env(safe-area-inset-bottom,0px))}
+/* nav: plain tab bar */
+.navwrap{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav{max-width:860px;margin:0 auto;height:62px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:500;color:var(--ink3);height:100%;position:relative;border-top:3px solid transparent;margin-top:-1px}
+.nav button[aria-current=page]{color:var(--ink);border-top-color:var(--acc)}
+.nav .lab{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.fab{display:grid;place-items:center;color:var(--acc)}
+.fab .i{width:20px;height:20px}
+.dotb{position:absolute;top:10px;inset-inline-start:calc(50% + 6px);width:7px;height:7px;border-radius:50%;background:var(--acc)}
+@media(min-width:900px){.navwrap{top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--sep);position:sticky;margin-top:-1px}.top{position:static}.nav{height:48px;grid-template-columns:repeat(5,auto);justify-content:start;gap:28px;padding:0 16px}.nav button{flex-direction:row;gap:8px;font-size:14px;border-top:0;border-bottom:3px solid transparent;margin:0}.nav button[aria-current=page]{border-bottom-color:var(--acc)}.dotb{top:12px;inset-inline-start:auto;inset-inline-end:-10px}main{padding-bottom:60px}}
+/* section heads */
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 0;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.sec h2{font:600 20px/1.2 var(--serif);display:flex;align-items:center;gap:8px}
+.sec .i{display:none}
+.link{font-size:14px;color:var(--acc2);font-weight:600;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.link .i{display:none}
+/* hero = journal first page */
+.hero{display:block;width:100%;text-align:start;padding:6px 0 18px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.kick{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--acc);font-weight:600;letter-spacing:.01em}
+.kick .i{display:none}
+.big{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:10px}
+.hero .name{font:500 clamp(28px,5.4vw,42px)/1.08 var(--serif)}
+.hero .sub{font-size:15px;color:var(--ink2);margin-top:10px;font-style:italic;font-family:var(--serif)}
+.days{text-align:end;flex:none;border-inline-start:1px solid var(--sep);padding-inline-start:16px}
+.days b{display:block;font:500 54px/.9 var(--serif);color:var(--acc)}
+.days span{font-size:12px;color:var(--ink3)}
+.segs{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;margin:18px 0 12px}
+.segs i{height:8px;background:var(--field);border:1px solid var(--sep)}
+.segs i.f{background:var(--ink);border-color:var(--ink)}
+.segs i.c{background:var(--acc);border-color:var(--acc)}
+.move{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--field);border-inline-start:3px solid var(--acc);font-size:15px;text-align:start}
+.move .i{color:var(--acc);margin-top:2px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0;border-bottom:1px solid var(--sep)}
+.stat{padding:14px 6px;text-align:start;border-inline-end:1px solid var(--sep);border-top:0}
+.stat:last-child{border-inline-end:0}
+.stat b{display:block;font:500 32px/1 var(--serif)}
+.stat span{display:block;font-size:12.5px;color:var(--ink2);line-height:1.3;margin-top:6px}
+.stat .i{display:none}
+@media(max-width:360px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* article strip */
+.hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 24px}
+.mini{padding:14px 0;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--sep);text-align:start}
+.mini .c{font:600 19px/1.25 var(--serif)}
+.mini .p{font-size:14px;color:var(--ink2)}
+/* pills = small caps labels */
+.pill{display:inline-flex;align-items:center;gap:5px;min-height:22px;padding:1px 8px;border:1px solid currentColor;border-radius:2px;font-size:12px;font-weight:600;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.pill .i{width:13px;height:13px}
+.p-ok{color:var(--ok)}.p-wait{color:var(--warn)}.p-new{color:var(--acc2)}.p-mute{color:var(--ink3)}.p-bad{color:var(--bad)}.p-br{color:var(--acc)}
+/* duo */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.ai{padding:14px 0;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--sep)}
+.ai .h{display:flex;align-items:center;gap:8px;font:600 18px var(--serif)}
+.ai .h .i{color:var(--acc)}
+.ai .when{font-size:13.5px;color:var(--ink2)}.ai .cnt{font-size:13px;color:var(--ink3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:2px;font-size:14px;font-weight:600;white-space:nowrap;max-width:100%;border:1px solid var(--ink)}
+.btn .i{width:17px;height:17px}
+.b-pri,.b-claude,.b-gpt{background:var(--ink);color:var(--bg)}
+.b-gl{background:transparent}
+.btn.w{width:100%}
+/* lists */
+.list{padding:0}
+.row{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--sep);width:100%;min-height:54px;text-decoration:none}
+.row:last-child{border-bottom:0}
+.row .tx{flex:1}
+.row .t{font-size:15.5px;font-weight:500;line-height:1.4;display:block}
+.row .s{font-size:14px;color:var(--ink2);line-height:1.45;display:block}
+.ico{width:36px;height:36px;flex:none;display:grid;place-items:center;color:var(--acc);border:1px solid var(--sep);border-radius:2px;font-family:var(--serif)}
+.chev{color:var(--ink3)}
+.chips{display:flex;gap:0;overflow-x:auto;margin:0 0 6px;border-bottom:1px solid var(--sep);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;height:44px;padding:0 14px;font-size:14px;font-weight:500;white-space:nowrap;flex:none;color:var(--ink2);border-bottom:3px solid transparent}
+.chip[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--acc)}
+/* table of contents stepper */
+.vs{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.vs li{border-bottom:1px solid var(--sep)}
+.vs li.ph{font-size:13px;font-weight:700;color:var(--acc);padding:16px 0 6px;border-bottom:1px solid var(--rule)}
+.vs li.ph:first-child{padding-top:10px}
+.vs li>button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start;width:100%;padding:14px 0}
+.mk{font:500 30px/1 var(--serif);color:var(--ink3);display:block;text-align:start}
+.mk .i{width:22px;height:22px;color:var(--ink)}
+.vs li.on .mk{color:var(--ink)}
+.vs li.on .t::after{content:' ✓';color:var(--ok);font-family:var(--sans);font-size:15px}
+.vs li.now .mk{color:var(--acc)}
+.vs .t{font:600 18px/1.3 var(--serif);display:block}
+.vs li.now .t{color:var(--acc)}
+.vs .s{font-size:14px;color:var(--ink2);display:block;margin-top:3px}
+.vs .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+/* RQ as abstract box */
+.proj{padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.proj b{font:400 19px/1.5 var(--serif);display:block}
+.proj ol{margin:10px 0 0;padding-inline-start:22px;color:var(--ink2);font-size:15px}
+.proj ol li{margin:6px 0}
+dl.facts{margin:0}
+dl.facts div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--sep);font-size:15px}
+dl.facts div:last-child{border-bottom:0}
+dl.facts dt{color:var(--ink3);font-size:14px}dl.facts dd{margin:0}
+.lab2{font:600 15px var(--serif);color:var(--ink);margin:22px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.who{display:inline-flex;align-items:center;min-height:22px;padding:0 7px;font-size:12px;font-weight:700;flex:none;border:1px solid currentColor;border-radius:2px}
+.who.c{color:var(--acc)}.who.o{color:var(--acc2)}.who.x{color:var(--ink3)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;text-align:center;font-size:14px}
+.node{padding:14px 10px;border:1px solid var(--rule)}
+.node b{display:block;font:600 17px var(--serif)}
+.node.c b{color:var(--acc)}.node.o b{color:var(--acc2)}
+.arrow{color:var(--ink3);align-self:center}
+.hub{grid-column:1/-1;padding:14px;border:1px solid var(--rule);background:var(--field)}
+.hub b{display:block;font:600 16px var(--serif)}
+.model{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--sep)}
+.model:last-child{border-bottom:0}
+.model .tx{flex:1}
+.model b{font-size:15px;font-weight:600;display:block}
+.model span{font-size:14px;color:var(--ink2);display:block}
+pre.tpl{white-space:pre-wrap;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);margin:0;padding:14px;background:var(--field);border:1px solid var(--sep);max-height:340px;overflow:auto;direction:ltr;text-align:left}
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.4)}
+.sheet{position:fixed;inset-block:0;inset-inline-end:0;z-index:41;width:min(100%,560px);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 20px calc(24px + env(safe-area-inset-bottom,0px));background:var(--bg);border-inline-start:1px solid var(--rule);animation:in .2s ease-out}
+.handle{display:none}
+.sheet h2{font:500 26px/1.15 var(--serif)}
+.sheet .lead{font-size:15.5px;color:var(--ink2);margin-top:12px}
+.shead{display:flex;gap:14px;align-items:flex-start;padding-bottom:12px;border-bottom:3px double var(--rule)}
+.shead .tx{flex:1}
+.shead .mk{color:var(--acc);font-size:40px}
+@keyframes in{from{transform:translateX(24px);opacity:.5}to{transform:none;opacity:1}}
+html[dir=rtl] .sheet{animation:none}
+.seg{display:flex;border:1px solid var(--rule);margin:8px 0 16px}
+.seg button{flex:1;height:44px;font-size:14px;font-weight:500;color:var(--ink2);text-align:center;border-inline-end:1px solid var(--sep)}
+.seg button:last-child{border-inline-end:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;max-width:calc(100% - 32px);padding:10px 16px;background:var(--ink);color:var(--bg);font-size:14px}
+.note{font-size:13px;color:var(--ink3);margin-top:10px;font-style:italic}
+.empty{color:var(--ink2);padding:18px 0;text-align:center}
+.dec{padding:14px 0;border-top:1px solid var(--sep)}
+.dec h3{font:600 17px/1.35 var(--serif)}
+.dec p{margin-top:4px;color:var(--ink2);font-size:14.5px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header class="top" id="top"></header>
+<div class="navwrap"><nav class="nav" id="nav" aria-label="Main"></nav></div>
+<main id="main"><p class="empty">AROS literature reviews</p></main>
+<div id="layer"></div>
+<script>
+{
+const P={
+house:['M216,120v96H152V152H104v64H40V120a8,8,0,0,1,2.34-5.66l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,216,120Z','M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z'],
+steps:['M216,64V192H128V64Z','M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z'],
+article:['M224,56V200a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z','M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM184,96a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,96Zm0,32a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,128Zm0,32a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,160Z'],
+team:['M168,144a40,40,0,1,1-40-40A40,40,0,0,1,168,144ZM64,56A32,32,0,1,0,96,88,32,32,0,0,0,64,56Zm128,0a32,32,0,1,0,32,32A32,32,0,0,0,192,56Z','M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1,0-16,24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.85,8,57,57,0,0,0-98.15,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z'],
+sync:['M216,128a88,88,0,1,1-88-88A88,88,0,0,1,216,128Z','M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z'],
+gear:['M128,80a48,48,0,1,0,48,48A48,48,0,0,0,128,80Z','M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm88-29.84q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.21,107.21,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186,40.54a8,8,0,0,0-3.94-6,107.71,107.71,0,0,0-26.25-10.87,8,8,0,0,0-7.06,1.49L130.16,40Q128,40,125.84,40L107.2,25.11a8,8,0,0,0-7.06-1.48A107.6,107.6,0,0,0,73.89,34.51a8,8,0,0,0-3.93,6L67.32,64.27q-1.56,1.49-3,3L40.54,70a8,8,0,0,0-6,3.94,107.71,107.71,0,0,0-10.87,26.25,8,8,0,0,0,1.49,7.06L40,125.84Q40,128,40,130.16L25.11,148.8a8,8,0,0,0-1.48,7.06,107.21,107.21,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.64q1.49,1.56,3,3L70,215.46a8,8,0,0,0,3.94,6,107.71,107.71,0,0,0,26.25,10.87,8,8,0,0,0,7.06-1.49L125.84,216q2.16.06,4.32,0l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.64-23.72q1.56-1.48,3-3L215.46,186a8,8,0,0,0,6-3.94,107.71,107.71,0,0,0,10.87-26.25,8,8,0,0,0-1.49-7.06Zm-16.1-6.5a73.93,73.93,0,0,1,0,8.68,8,8,0,0,0,1.74,5.48l14.19,17.73a91.57,91.57,0,0,1-6.23,15L187,173.11a8,8,0,0,0-5.1,2.64,74.11,74.11,0,0,1-6.14,6.14,8,8,0,0,0-2.64,5.1l-2.51,22.58a91.32,91.32,0,0,1-15,6.23l-17.74-14.19a8,8,0,0,0-5-1.75h-.48a73.93,73.93,0,0,1-8.68,0,8,8,0,0,0-5.48,1.74L100.45,215.8a91.57,91.57,0,0,1-15-6.23L82.89,187a8,8,0,0,0-2.64-5.1,74.11,74.11,0,0,1-6.14-6.14,8,8,0,0,0-5.1-2.64L46.43,170.6a91.32,91.32,0,0,1-6.23-15l14.19-17.74a8,8,0,0,0,1.74-5.48,73.93,73.93,0,0,1,0-8.68,8,8,0,0,0-1.74-5.48L40.2,100.45a91.57,91.57,0,0,1,6.23-15L69,82.89a8,8,0,0,0,5.1-2.64,74.11,74.11,0,0,1,6.14-6.14A8,8,0,0,0,82.89,69L85.4,46.43a91.32,91.32,0,0,1,15-6.23l17.74,14.19a8,8,0,0,0,5.48,1.74,73.93,73.93,0,0,1,8.68,0,8,8,0,0,0,5.48-1.74L155.55,40.2a91.57,91.57,0,0,1,15,6.23L173.11,69a8,8,0,0,0,2.64,5.1,74.11,74.11,0,0,1,6.14,6.14,8,8,0,0,0,5.1,2.64l22.58,2.51a91.32,91.32,0,0,1,6.23,15l-14.19,17.74A8,8,0,0,0,199.87,123.66Z'],
+back:['M112,56V200L40,128Z','M216,120H120V56a8,8,0,0,0-13.66-5.66l-72,72a8,8,0,0,0,0,11.32l72,72A8,8,0,0,0,120,200V136h96a8,8,0,0,0,0-16ZM104,180.69,51.31,128,104,75.31Z'],
+caret:['M176,128,96,208V48Z','M181.66,122.34l-80-80A8,8,0,0,0,88,48V208a8,8,0,0,0,13.66,5.66l80-80A8,8,0,0,0,181.66,122.34ZM104,188.69V67.31L164.69,128Z'],
+check:['M232,56V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Z','M205.66,85.66l-96,96a8,8,0,0,1-11.32,0l-40-40a8,8,0,0,1,11.32-11.32L104,164.69l90.34-90.35a8,8,0,0,1,11.32,11.32Z'],
+hour:['M180.92,88,128,128,74.67,88Z','M200,75.64V40a16,16,0,0,0-16-16H72A16,16,0,0,0,56,40V76a16.07,16.07,0,0,0,6.4,12.8L114.67,128,62.4,167.2A16.07,16.07,0,0,0,56,180v36a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V180.36a16.09,16.09,0,0,0-6.35-12.77L141.27,128l52.38-39.59A16.09,16.09,0,0,0,200,75.64ZM72,40H184V75.64L178.23,80H77.33L72,76Zm56,78L98.67,96h58.4Zm56,98H72V180l48-36v24a8,8,0,0,0,16,0V144.08l48,36.28Z'],
+sparkle:['M194.82,151.43l-55.09,20.3-20.3,55.09a7.92,7.92,0,0,1-14.86,0l-20.3-55.09-55.09-20.3a7.92,7.92,0,0,1,0-14.86l55.09-20.3,20.3-55.09a7.92,7.92,0,0,1,14.86,0l20.3,55.09,55.09,20.3A7.92,7.92,0,0,1,194.82,151.43Z','M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40Z'],
+robot:['M200,56H56A24,24,0,0,0,32,80V192a24,24,0,0,0,24,24H200a24,24,0,0,0,24-24V80A24,24,0,0,0,200,56ZM164,184H92a20,20,0,0,1,0-40h72a20,20,0,0,1,0,40Z','M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Zm4,28H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Z'],
+scales:['M56,88l32,80c0,17.67-20,24-32,24s-32-6.33-32-24ZM200,56l-32,80c0,17.67,20,24,32,24s32-6.33,32-24Z','M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z'],
+search:['M192,112a80,80,0,1,1-80-80A80,80,0,0,1,192,112Z','M229.66,218.34,179.6,168.28a88.21,88.21,0,1,0-11.32,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z'],
+book:['M232,56V200H160a32,32,0,0,0-32,32V88a32,32,0,0,1,32-32Z','M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z'],
+target:['M176,128a48,48,0,1,1-48-48A48,48,0,0,1,176,128Z','M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z'],
+warn:['M215.46,216H40.54C27.92,216,20,202.79,26.13,192.09L113.59,40.22c6.3-11,22.52-11,28.82,0l87.46,151.87C236,202.79,228.08,216,215.46,216Z','M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z'],
+file:['M208,88H152V32Z','M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z'],
+copy:['M216,40V168H168V88H88V40Z','M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z'],
+out:['M184,80V208a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H176A8,8,0,0,1,184,80Z','M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z'],
+seal:['M232,128c0,12.51-17.82,21.95-22.68,33.69-4.68,11.32,1.42,30.65-7.78,39.85s-28.53,3.1-39.85,7.78C150,214.18,140.5,232,128,232s-22-17.82-33.69-22.68c-11.32-4.68-30.65,1.42-39.85-7.78s-3.1-28.53-7.78-39.85C41.82,150,24,140.5,24,128s17.82-22,22.68-33.69C51.36,83,45.26,63.66,54.46,54.46S83,51.36,94.31,46.68C106.05,41.82,115.5,24,128,24S150,41.82,161.69,46.68c11.32,4.68,30.65-1.42,39.85,7.78s3.1,28.53,7.78,39.85C214.18,106.05,232,115.5,232,128Z','M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z'],
+rocket:['M184,120v61.65a8,8,0,0,1-2.34,5.65l-34.35,34.35a8,8,0,0,1-13.57-4.53L128,176ZM136,72H74.35a8,8,0,0,0-5.65,2.34L34.35,108.69a8,8,0,0,0,4.53,13.57L80,128Z','M223.85,47.12a16,16,0,0,0-15-15c-12.58-.75-44.73.4-71.41,27.07L132.69,64H74.36A15.91,15.91,0,0,0,63,68.68L28.7,103a16,16,0,0,0,9.07,27.16l38.47,5.37,44.21,44.21,5.37,38.49a15.94,15.94,0,0,0,10.78,12.92,16.11,16.11,0,0,0,5.1.83A15.91,15.91,0,0,0,153,227.3L187.32,193A15.91,15.91,0,0,0,192,181.64V123.31l4.77-4.77C223.45,91.86,224.6,59.71,223.85,47.12ZM74.36,80h42.33L77.16,119.52,40,114.34Zm74.41-9.45a76.65,76.65,0,0,1,59.11-22.47,76.46,76.46,0,0,1-22.42,59.16L128,164.68,91.32,128ZM176,181.64,141.67,216l-5.19-37.17L176,139.31Z'],
+folder:['M224,88V200.89a7.11,7.11,0,0,1-7.11,7.11H40a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H93.33a8,8,0,0,1,4.8,1.6L128,80h88A8,8,0,0,1,224,88Z','M216,72H130.67L102.93,51.2a16.12,16.12,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V200a16,16,0,0,0,16,16H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72Zm0,128H40V64H93.33L123.2,86.4A8,8,0,0,0,128,88h88Z'],
+bulb:['M208,104a79.86,79.86,0,0,1-30.59,62.92A24.29,24.29,0,0,0,168,186v6a8,8,0,0,1-8,8H96a8,8,0,0,1-8-8v-6a24.11,24.11,0,0,0-9.3-19A79.87,79.87,0,0,1,48,104.45C47.76,61.09,82.72,25,126.07,24A80,80,0,0,1,208,104Z','M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Z'],
+x:['M216,56V200a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40H200A16,16,0,0,1,216,56Z','M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z']
+};
+const ic=(n,c)=>`<svg class="i ${c||''}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="${P[n][0]}" opacity="0.2"/><path d="${P[n][1]}"/></svg>`;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const drive=id=>'https://drive.google.com/file/d/'+id+'/view';
+const $=id=>document.getElementById(id);
+
+/* ---------- UI words ---------- */
+const L={en:{
+home:'Home',pipeline:'Pipeline',article:'Article',team:'AI team',sync:'Sync',
+hello:'AROS literature reviews',sub_n:'article in progress',
+cur:'Current article',stage:'Stage',of:'of',next:'Next move',
+st_done:'Stages done',st_rev:'Sources with DOI',st_sync:'Sync entries',st_dec:'Decisions open',
+dec_wait:'decisions are waiting for you',dec_how:'Claude asks you each one on a decision card in the chat.',
+articles:'Your articles',see:'See all',ai:'Claude and ChatGPT',last:'Last sync',entries:'sync entries',
+role_c:'Audits, verifies, synthesises',role_o:'Drafts, Litmaps, policy checks',
+coming:'Open tasks',stages:'The eleven stages',stages_sub:'Tap a stage to see who leads it, the engine, the tools, the AI models and a template to start from.',
+all:'All',done:'Done',now:'In progress',todo:'Not started',cond:'Done, conditional',
+lead:'Lead',engine:'Engine',tools:'Tools',models:'AI models',template:'Template',out:'Output',gate:'Journal bar',evidence:'Evidence in Drive',
+suggested:'Suggested for this stage. Not an approved decision.',tpl_note:'A blank template. Fill it with real data; it holds no results.',
+copy:'Copy',copied:'Copied',rq:'Review question',rq_ok:'Approved by you on 20 Dec 2026',subq:'Sub-questions',
+journal:'Target journal',facts:'Key facts',checked:'Sources and DOIs',flags:'Flags',type:'Review type',
+how:'How the two assistants work',rules:'Rules both follow',log:'Sync log',tools_t:'Models and tools',
+upd:'Ask both assistants to update',upd_s:'Each button copies a ready message. Paste it into that chat and send.',ask_c:'Copy message for Claude',ask_o:'Copy message for ChatGPT',
+settings:'Settings',mode:'Mode',m_system:'Phone',m_light:'Light',m_dark:'Dark',m_amoled:'AMOLED',lang:'Language',
+open:'Open in Drive',back:'Back',next_art:'Next article',next_art_s:'Not started. Opens after LR-001 reaches submission, or when you pick a new topic.',
+overlap:'Overlap',decisions:'Decisions waiting',doi_rule:'Rule: no source enters AROS without a DOI that resolves. Each DOI below was checked in OpenAlex and Crossref on 20 Dec 2026.',doi_src:'DOI check: OpenAlex and Crossref APIs, 20 Dec 2026. All 7 DOIs resolve in both.',ft_full:'Full text read',ft_part:'Full text partly read',ft_abs:'Abstract only',up_this:'Upload the PDF',up_t:'Upload full texts here',up_s:'When Claude cannot reach an article, put the PDF in this Drive folder, named by its DOI. Claude reads it from there next time.',src:'Data from the AROS Drive folder. Claude refreshes it every day.',lock_t:'Unlock your AROS app',lock_s:'Your research data is encrypted. Open the private link Claude gave you once, or type your key. Only this phone keeps it.',lock_wrong:'That key did not open the data. Check it and try again.',lock_off:'No data yet. Connect to the internet once, then unlock.',key:'Your key',unlock:'Unlock',upd_app:'Update',upd_app_s:'Pull the newest data that Claude saved. Claude also refreshes it every day on its own.',data_upd:'Data updated',checked_at:'Last checked',refresh:'Refresh now',refreshed:'Up to date',offline_s:'Offline, showing saved data',install:'Install on your phone',inst_and:'Open the app link in Chrome. Tap Install app when it appears, or the menu ⋮ then Add to Home screen.',inst_ios:'Open the app link in Safari. Tap Share, then Add to Home Screen.',inst_note:'Open the private link with your key once before installing, so the app opens unlocked.',forget:'Forget the key on this phone'},
+ar:{
+home:'الرئيسية',pipeline:'المراحل',article:'المقال',team:'فريق الذكاء',sync:'مزامنة',
+hello:'مراجعات AROS الأدبية',sub_n:'مقال قيد الإنجاز',
+cur:'المقال الحالي',stage:'المرحلة',of:'من',next:'خطوتك التالية',
+st_done:'مراحل منجزة',st_rev:'مصادر بـ DOI',st_sync:'سجلات مزامنة',st_dec:'قرارات مفتوحة',
+dec_wait:'قرارات تنتظرك',dec_how:'يطرح Claude كل قرار عليك في بطاقة قرار داخل المحادثة.',
+articles:'مقالاتك',see:'عرض الكل',ai:'Claude وChatGPT',last:'آخر مزامنة',entries:'سجلات',
+role_c:'يدقق ويتحقق ويركّب',role_o:'يكتب المسودات وLitmaps وفحص السياسات',
+coming:'مهام مفتوحة',stages:'المراحل الإحدى عشرة',stages_sub:'اضغط على مرحلة لترى من يقودها، والمحرك، والأدوات، ونماذج الذكاء، وقالبا للبدء.',
+all:'الكل',done:'منجزة',now:'جارية',todo:'لم تبدأ',cond:'منجزة بشرط',
+lead:'القائد',engine:'المحرك',tools:'الأدوات',models:'نماذج الذكاء',template:'القالب',out:'المخرج',gate:'معيار المجلة',evidence:'الأدلة في Drive',
+suggested:'مقترح لهذه المرحلة، وليس قرارا معتمدا.',tpl_note:'قالب فارغ. املأه ببيانات حقيقية؛ لا يحتوي نتائج.',
+copy:'نسخ',copied:'تم النسخ',rq:'سؤال المراجعة',rq_ok:'اعتمدته في 20 ديسمبر 2026',subq:'الأسئلة الفرعية',
+journal:'المجلة المستهدفة',facts:'معلومات أساسية',checked:'المصادر وأرقام DOI',flags:'تنبيهات',type:'نوع المراجعة',
+how:'كيف يعمل المساعدان',rules:'قواعد يلتزم بها الطرفان',log:'سجل المزامنة',tools_t:'النماذج والأدوات',
+upd:'اطلب من المساعدَين التحديث',upd_s:'كل زر ينسخ رسالة جاهزة. الصقها في المحادثة المعنية وأرسلها.',ask_c:'نسخ رسالة Claude',ask_o:'نسخ رسالة ChatGPT',
+settings:'الإعدادات',mode:'الوضع',m_system:'الهاتف',m_light:'فاتح',m_dark:'داكن',m_amoled:'أسود كامل',lang:'اللغة',
+open:'فتح في Drive',back:'رجوع',next_art:'المقال التالي',next_art_s:'لم يبدأ. يُفتح بعد وصول LR-001 إلى الإرسال، أو عند اختيارك موضوعا جديدا.',
+overlap:'التداخل',decisions:'قرارات تنتظرك',doi_rule:'قاعدة: لا يدخل أي مصدر إلى AROS دون DOI صالح. تُحقق من كل DOI أدناه في OpenAlex وCrossref يوم 20 ديسمبر 2026.',doi_src:'التحقق من DOI: واجهتا OpenAlex وCrossref، 20 ديسمبر 2026. الأرقام السبعة صالحة في كليهما.',ft_full:'قُرئ النص الكامل',ft_part:'قُرئ النص جزئيا',ft_abs:'الملخص فقط',up_this:'ارفع ملف PDF',up_t:'ارفع النصوص الكاملة هنا',up_s:'حين يتعذر على Claude الوصول إلى مقال، ضع ملف PDF في مجلد Drive هذا باسم DOI الخاص به، وسيقرؤه Claude من هناك.',src:'البيانات من مجلد AROS في Drive. يحدّثها Claude كل يوم.',lock_t:'افتح تطبيق AROS',lock_s:'بيانات بحثك مشفّرة. افتح الرابط الخاص الذي أعطاك إياه Claude مرة واحدة، أو اكتب مفتاحك. يحتفظ به هذا الهاتف وحده.',lock_wrong:'هذا المفتاح لم يفتح البيانات. تحقق منه وأعد المحاولة.',lock_off:'لا بيانات بعد. اتصل بالإنترنت مرة ثم افتح.',key:'مفتاحك',unlock:'فتح',upd_app:'تحديث',upd_app_s:'اسحب أحدث بيانات حفظها Claude. يحدّثها Claude أيضا كل يوم تلقائيا.',data_upd:'آخر تحديث للبيانات',checked_at:'آخر فحص',refresh:'حدّث الآن',refreshed:'محدّث',offline_s:'دون اتصال، تُعرض البيانات المحفوظة',install:'ثبّت التطبيق على هاتفك',inst_and:'افتح رابط التطبيق في Chrome. اضغط «تثبيت التطبيق» عند ظهوره، أو القائمة ⋮ ثم «إضافة إلى الشاشة الرئيسية».',inst_ios:'افتح رابط التطبيق في Safari. اضغط «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».',inst_note:'افتح الرابط الخاص بمفتاحك مرة قبل التثبيت ليفتح التطبيق دون قفل.',forget:'انسَ المفتاح على هذا الهاتف'}};
+
+/* ---------- data: loaded from data.enc.json, decrypted with your key ---------- */
+let ART,PH,S,SYNC,TASKS,DEC,TOOLS,ENG,META={},doneN=0,cur=null,READY=false,LOADERR='',FRESH=0;
+function setData(d){({ART,PH,S,SYNC,TASKS,DEC,TOOLS,ENG}=d);META=d.meta||{};doneN=S.filter(s=>s.st==='done'||s.st==='cond').length;cur=S.find(s=>s.st==='now')||S.find(s=>s.st==='todo')||S[S.length-1];READY=true}
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function decrypt(env,pass){const te=new TextEncoder();const base=await crypto.subtle.importKey('raw',te.encode(pass),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(env.salt),iterations:env.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);let pt;try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(env.iv)},key,b64(env.ct))}catch(e){throw new Error('wrong_key')}return JSON.parse(new TextDecoder().decode(pt))}
+/* ---------- state ---------- */
+const st={lang:'en',mode:'system',screen:'home',filter:'all'};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let KEY=LS.get('aros-key','');
+{const m=location.hash.match(/[#&]k=([^&]+)/);if(m){KEY=decodeURIComponent(m[1]);LS.set('aros-key',KEY);history.replaceState(null,'',location.pathname+location.search+'#home')}}
+async function load(net){
+  let env=null;
+  if(net!==false){try{const r=await fetch('data.enc.json?t='+Date.now(),{cache:'no-store'});if(r.ok){env=await r.json();LS.set('aros-env',env);FRESH=Date.now()}}catch(e){}}
+  if(!env)env=LS.get('aros-env',null);
+  if(!env){LOADERR='offline';return false}
+  if(!KEY){LOADERR='nokey';return false}
+  try{setData(await decrypt(env,KEY));LOADERR='';return true}catch(e){LOADERR='wrong';return false}
+}
+{const p=LS.get('aros-prefs',{});if(L[p.lang])st.lang=p.lang;if(['system','light','dark','amoled'].includes(p.mode))st.mode=p.mode}
+const T=k=>L[st.lang][k]??L.en[k]??k;
+const tx=o=>o==null?'':typeof o==='string'?o:(o[st.lang]||o.en);
+const AR=()=>st.lang==='ar';
+
+function isDark(){const t=document.documentElement.dataset.theme;return st.mode==='dark'||st.mode==='amoled'||(st.mode==='system'&&(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)))}
+function applyPrefs(){const r=document.documentElement,m=st.mode==='amoled'?'amoled':isDark()?'dark':'light';r.dataset.mode=m;r.lang=st.lang;r.dir=AR()?'rtl':'ltr';LS.set('aros-prefs',{lang:st.lang,mode:st.mode})}
+
+const pill=s=>s.st==='done'?`<span class="pill p-ok">${ic('check','s')}${esc(T('done'))}</span>`:s.st==='cond'?`<span class="pill p-wait">${ic('check','s')}${esc(T('cond'))}</span>`:s.st==='now'?`<span class="pill p-br">${ic('hour','s')}${esc(T('now'))}</span>`:`<span class="pill p-mute">${esc(T('todo'))}</span>`;
+const upl=()=>'https://drive.google.com/drive/folders/'+ART.upload;
+const upCard=()=>`<a class="g pad press" style="display:flex;gap:12px;align-items:center;margin-top:12px;text-decoration:none" href="${upl()}" target="_blank" rel="noopener"><span class="ico">${ic('folder')}</span><span style="flex:1;min-width:0"><b style="font-weight:600;display:block">${esc(T('up_t'))}</b><span class="muted" style="font-size:12.5px">${esc(T('up_s'))}</span></span>${ic('out','chev')}</a>`;
+const who=w=>`<span class="who ${w==='Claude'?'c':w==='ChatGPT'?'o':'x'}">${esc(w)}</span>`;
+
+function top(){
+  const gear=`<button class="round press" data-layer="settings" aria-label="${esc(T('settings'))}">${ic('gear')}</button>`;
+  if(st.screen==='home')$('top').innerHTML=`<div class="t2"><h1>${esc(T('hello'))}</h1><div class="sub">${esc(new Date().toLocaleDateString(AR()?'ar-DZ-u-nu-latn':'en-GB',{weekday:'short',day:'numeric',month:'short'}))} · 1 ${esc(T('sub_n'))}</div></div>${gear}`;
+  else $('top').innerHTML=`<div class="t2"><h1>${esc(T(st.screen))}</h1><div class="sub">${esc(ART.id)} · ${esc(ART.journal)}</div></div>${gear}`;
+}
+function nav(){
+  const it=(k,i)=>`<button data-go="${k}" aria-current="${st.screen===k?'page':'false'}">${ic(i)}<span class="lab">${esc(T(k))}</span>${k==='team'?'<span class="dotb"></span>':''}</button>`;
+  $('nav').innerHTML=it('home','house')+it('pipeline','steps')+`<button data-layer="update" aria-label="${esc(T('sync'))}" style="color:var(--ink)"><span class="fab press">${ic('sync')}</span><span class="lab">${esc(T('sync'))}</span></button>`+it('article','article')+it('team','team');
+}
+function segs(){return `<div class="segs">${S.map(s=>`<i class="${s.st==='done'||s.st==='cond'?'f':s.st==='now'?'c':''}"></i>`).join('')}</div>`}
+
+function home(){
+  const hero=`<button class="hero press" data-go="pipeline">
+   <div class="kick">${ic('book','s')}<span>${esc(T('cur'))} · ${esc(ART.id)} · ${esc(ART.journal)}</span></div>
+   <div class="big"><div><div class="name">${esc(tx(ART.title))}</div><div class="sub">${esc(tx(ART.type))}</div></div>
+   <div class="days"><b class="num">${cur.n}</b><span>${esc(T('stage'))} ${esc(T('of'))} ${S.length}</span></div></div>
+   ${segs()}
+   <div class="move">${ic('rocket')}<span style="flex:1"><b style="font-weight:600">${esc(T('next'))}:</b> ${esc(tx(cur))} · ${esc(AR()?TASKS[0][2]:TASKS[0][1])}</span></div></button>`;
+  const stat=(n,l,i,go)=>`<button class="g stat press" data-go="${go}">${ic(i)}<b class="num">${n}</b><span>${esc(T(l))}</span></button>`;
+  const stats=`<div class="stats">${stat(doneN,'st_done','check','pipeline')}${stat(ART.reviews.length,'st_rev','book','article')}${stat(SYNC.length,'st_sync','sync','team')}${stat(DEC.length,'st_dec','scales','team')}</div>`;
+  const dec=`<button class="g pad press" style="display:flex;gap:12px;align-items:center;width:100%;margin-top:12px" data-go="team"><span class="ico">${ic('scales')}</span><span style="flex:1;min-width:0"><b style="font-weight:600;display:block">${DEC.length} ${esc(T('dec_wait'))}</b><span class="muted" style="font-size:12.5px">${esc(T('dec_how'))}</span></span>${ic('caret','chev flip')}</button>`;
+  const arts=`<div class="hs"><button class="g mini press" data-go="article"><span style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="pill p-br">${esc(ART.id)}</span><span class="faint" style="font-size:12px">${doneN}/${S.length}</span></span><span class="c">${esc(ART.journal)}</span><span class="p">${esc(tx(ART.title))}</span><span style="margin-top:auto;padding-top:6px">${pill(cur)}</span></button>
+   <div class="g mini"><span class="pill p-mute" style="align-self:flex-start">LR-002</span><span class="c">${esc(T('next_art'))}</span><span class="p">${esc(T('next_art_s'))}</span></div></div>`;
+  const tasks=TASKS.map(t=>`<div class="row">${who(t[0])}<span class="tx"><span class="t">${esc(AR()?t[2]:t[1])}</span></span></div>`).join('');
+  return `${hero}${stats}${dec}${upCard()}
+  <div class="sec"><h2>${ic('book')}${esc(T('articles'))}</h2></div>${arts}
+  <div class="sec"><h2>${ic('team')}${esc(T('ai'))}</h2><button class="link" data-go="team">${esc(T('see'))}${ic('caret','s flip')}</button></div>${duo()}
+  <div class="sec"><h2>${ic('steps')}${esc(T('coming'))}</h2></div><div class="g list">${tasks}</div>
+  <p class="note">${esc(T('src'))}</p>`;
+}
+function duo(){
+  const c=(w,cls,i,role)=>{const mine=SYNC.filter(s=>s[1]===w),l=mine[mine.length-1];
+   return `<div class="g ai ${cls}"><div class="h">${ic(i)}${w}</div><div class="when">${esc(T('last'))}: SYNC-${l[0]}</div><div class="cnt">${esc(T(role))} · ${mine.length} ${esc(T('entries'))}</div><button class="btn ${cls==='claude'?'b-claude':'b-gpt'} w press" data-ask="${cls}">${ic('copy')}${esc(T('copy'))}</button></div>`};
+  return `<div class="duo">${c('Claude','claude','sparkle','role_c')}${c('ChatGPT','gpt','robot','role_o')}</div>`;
+}
+function pipeline(){
+  const f={all:()=>true,done:s=>s.st==='done'||s.st==='cond',now:s=>s.st==='now',todo:s=>s.st==='todo'};
+  const list=S.filter(f[st.filter]);
+  return `<p class="muted" style="font-size:13.5px;margin:2px 2px 12px">${esc(T('stages_sub'))}</p>
+  <div class="chips">${['all','done','now','todo'].map(k=>`<button class="chip" data-filter="${k}" aria-pressed="${st.filter===k}">${esc(T(k))}</button>`).join('')}</div>
+  <ol class="g vs">${list.map(s=>`${PH[s.n]?`<li class="ph">${esc(tx(PH[s.n]))}</li>`:''}<li class="${s.st==='done'||s.st==='cond'?'on':s.st==='now'?'now':''}"><button class="press" data-stage="${s.n}">
+   <span class="mk">${s.n}</span>
+   <span><span class="t">${esc(tx(s))}</span><span class="s">${esc(s.lead)}</span>
+   <span class="tags">${pill(s)}<span class="pill p-new">${esc(s.engine)}</span>${s.models.slice(0,2).map(m=>`<span class="pill p-mute">${esc(m[0])}</span>`).join('')}</span></span>
+   ${ic('caret','chev flip')}</button></li>`).join('')}</ol>`;
+}
+function article(){
+  return `<div class="hero"><div class="kick">${ic('target','s')}<span>${esc(ART.id)} · ${esc(tx(ART.type))}</span></div><div class="name" style="margin-top:10px">${esc(tx(ART.title))}</div><div class="sub">${esc(T('journal'))}: ${esc(ART.journal)}</div>${segs()}</div>
+  <div class="sec"><h2>${ic('bulb')}${esc(T('rq'))}</h2></div><span class="pill p-ok" style="margin:10px 0 12px">${ic('seal','s')}${esc(T('rq_ok'))}</span>
+  <div class="proj"><b>${esc(tx(ART.rq))}</b><div class="lab2" style="margin-top:14px">${esc(T('subq'))}</div><ol>${tx(ART.subq).map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>
+  <div class="sec"><h2>${ic('search')}${esc(T('checked'))}</h2></div>
+  <p class="muted" style="font-size:14px;margin:10px 0 6px">${esc(T('doi_rule'))}</p>
+  <div class="g list">${ART.reviews.map(r=>`<div class="row" style="align-items:flex-start"><span class="ico" style="font-size:12.5px;font-weight:700;color:var(--ink2)">${r[0]}</span><span class="tx"><span class="t">${esc(r[1])}</span><span class="s">${esc(r[2])} · ${esc(r[5])}</span>
+   <span class="tags" style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px"><a class="pill p-ok" href="https://doi.org/${esc(r[3])}" target="_blank" rel="noopener">${ic('seal','s')}DOI ${esc(r[3])}</a><span class="pill ${r[4]==='full'?'p-ok':r[4]==='part'?'p-wait':'p-bad'}">${esc(T('ft_'+r[4]))}</span></span>
+   <span class="pill ${r[7]}" style="margin-top:6px;white-space:normal;height:auto;padding:4px 10px">${esc(T('overlap'))}: ${esc(r[6])}</span>
+   ${r[4]!=='full'?`<a class="link" href="${upl()}" target="_blank" rel="noopener">${ic('folder','s')}${esc(T('up_this'))}</a>`:''}</span></div>`).join('')}</div>
+  <p class="note">${esc(T('doi_src'))}</p>
+  ${upCard()}
+  <div class="sec"><h2>${ic('warn')}${esc(T('flags'))}</h2></div>
+  <div class="g list">${tx(ART.flags).map(f=>`<div class="row" style="align-items:flex-start">${ic('warn','s')}<span class="tx"><span class="s" style="color:var(--ink)">${esc(f)}</span></span></div>`).join('')}</div>
+  <div class="sec"><h2>${ic('article')}${esc(T('journal'))}: ${esc(ART.journal)}</h2></div>
+  <div class="g pad"><dl class="facts">${ART.facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(AR()?f[2]:f[1])}</dd></div>`).join('')}</dl><p class="note">${esc(ART.factsSrc)}</p></div>
+  <div class="sec"><h2>${ic('folder')}${esc(T('evidence'))}</h2></div>
+  <div class="g list">${ART.docs.map(d=>`<a class="row press" href="${drive(d[2])}" target="_blank" rel="noopener"><span class="ico">${ic('file')}</span><span class="tx"><span class="t">${esc(d[0])}</span><span class="s">${esc(d[1])}</span></span>${ic('out','chev')}</a>`).join('')}</div>`;
+}
+function team(){
+  return `<div class="sec" style="margin-top:6px"><h2>${ic('sync')}${esc(T('how'))}</h2></div>
+  <div class="g pad"><div class="flow">
+   <div class="node c"><b>Claude</b>${esc(T('role_c'))}</div><span class="arrow">${ic('sync','s')}</span><div class="node o"><b>ChatGPT</b>${esc(T('role_o'))}</div>
+   <div class="hub"><b>Google Drive · 09_Sync_Log</b>${esc(AR()?'كل طرف يودع سجلا جديدا بمعرف فريد ويقرأ سجل الآخر. لا رسائل مباشرة بينهما.':'Each side deposits a new uniquely named record and reads the other\'s. They never message each other directly.')}</div>
+   <div class="hub" style="background:var(--field)"><b>${esc(AR()?'أنت: سلطة القرار النهائي':'You: final decision authority')}</b>${esc(AR()?'كل خيار يصلك بطاقة قرار؛ لا شيء يُعتمد دون موافقتك.':'Every choice reaches you as a decision card; nothing is approved without you.')}</div></div></div>
+  <div class="sec"><h2>${ic('seal')}${esc(T('rules'))}</h2></div>
+  <div class="g list">${(AR()?['إلحاق فقط: ملفات جديدة دائما، ولا تعديل للملفات الأصلية.','تمييز المقترح عن القرار المعتمد في كل ملف.','تحكيم مستقل: كل نموذج يراجع دون رؤية حكم الآخر حين يُطلب فحص أعمى.','لا اختلاق لمراجع أو نتائج، ولا ادعاء لعمليات لم تُنفذ.','الاستشهاد بين دراستين ليس دليلا على توافق نتائجهما.']:['Append-only: always new files, never edits to originals.','Every file separates proposals from approved decisions.','Independent review: each model judges without seeing the other\'s verdict when a blind check is asked.','No invented references or results, no claimed operations that did not run.','A citation between two studies is not evidence they agree.']).map(r=>`<div class="row">${ic('check','s')}<span class="tx"><span class="s" style="color:var(--ink)">${esc(r)}</span></span></div>`).join('')}</div>
+  <div class="sec"><h2>${ic('scales')}${esc(T('decisions'))}</h2></div>
+  ${DEC.map(d=>`<div class="g dec"><h3>${esc(AR()?d[1]:d[0])}</h3><p>${esc(AR()?d[3]:d[2])}</p></div>`).join('')}
+  <p class="note" style="margin-top:0">${esc(T('dec_how'))}</p>
+  <div class="sec"><h2>${ic('bulb')}${esc(T('tools_t'))}</h2></div>
+  <div class="g pad">${ENG.map(e=>`<div class="model"><span class="pill p-new">${esc(e[0])}</span><span class="tx"><span>${esc(AR()?e[2]:e[1])}</span></span></div>`).join('')}${TOOLS.map(t=>`<div class="model"><span class="pill ${t[4]}">${esc(t[1])}</span><span class="tx"><b>${esc(t[0])}</b><span>${esc(AR()?t[3]:t[2])}</span></span></div>`).join('')}</div>
+  <div class="sec"><h2>${ic('file')}${esc(T('log'))}</h2></div>
+  <div class="g list">${SYNC.slice().reverse().map(s=>`<a class="row press" href="${drive(s[2])}" target="_blank" rel="noopener">${who(s[1])}<span class="tx"><span class="t">SYNC-${s[0]}</span><span class="s">${esc(AR()?s[4]:s[3])}</span></span>${ic('out','chev')}</a>`).join('')}</div>`;
+}
+
+/* ---------- sheets ---------- */
+function stageSheet(n){
+  const s=S.find(x=>x.n===n);
+  return `<div class="shead"><span class="mk" style="border-color:var(--brown);color:var(--brown)">${s.n}</span><div class="tx"><h2>${esc(tx(s))}</h2><div style="margin-top:6px">${pill(s)}</div></div><button class="round press" data-close aria-label="Close">${ic('x','s')}</button></div>
+  <p class="lead">${esc(tx(s.d))}</p>
+  <div class="g pad" style="margin-top:14px"><dl class="facts">
+   <div><dt>${esc(T('lead'))}</dt><dd>${esc(s.lead)}</dd></div>
+   <div><dt>${esc(T('engine'))}</dt><dd>${esc(s.engine)}</dd></div>
+   <div><dt>${esc(T('tools'))}</dt><dd>${esc(s.tools.join(', '))}</dd></div>
+   <div><dt>${esc(T('gate'))}</dt><dd>${esc(s.gate)}</dd></div>
+   <div><dt>${esc(T('out'))}</dt><dd>${esc(s.out)}${s.ev?` · <a href="${drive(s.ev)}" target="_blank" rel="noopener" style="color:var(--navy)">${esc(T('open'))}</a>`:''}</dd></div></dl></div>
+  <div class="lab2">${esc(T('models'))}</div>
+  <div class="g pad" style="padding-top:6px;padding-bottom:6px">${s.models.map(m=>`<div class="model"><span class="ico" style="width:34px;height:34px">${ic(/Claude/.test(m[0])?'sparkle':/ChatGPT/.test(m[0])?'robot':'search','s')}</span><span class="tx"><b>${esc(m[0])}</b><span>${esc(m[1])}</span></span></div>`).join('')}</div>
+  <p class="note">${esc(T('suggested'))}</p>
+  <div class="lab2" style="display:flex;justify-content:space-between;align-items:center">${esc(T('template'))}<button class="btn b-gl press" style="min-height:36px;padding:0 12px" data-copytpl="${s.n}">${ic('copy','s')}${esc(T('copy'))}</button></div>
+  <pre class="tpl">${esc(s.tpl)}</pre><p class="note">${esc(T('tpl_note'))}</p>`;
+}
+const MSG={claude:()=>`AROS update request (${ART.id}). Read the newest files in 09_Sync_Log. Run your next assigned task (${TASKS.find(t=>t[0]==='Claude')?.[1].split(':')[0]||'see open tasks'}), write a new uniquely named sync record (use the next free number, check the folder first), keep proposals separate from approved decisions, and put any choice for me on a decision card.`,
+ gpt:()=>`AROS update request (${ART.id}). Read the newest files in 09_Sync_Log from Claude. Continue GPT-T12 (blind Litmaps overlap check, verify the Das et al. venue). Do not read Claude's verdict before writing yours. Deposit a new uniquely named sync record, separate proposals from approved decisions, and list what needs my approval.`};
+function updSheet(){
+  const when=META.updatedAt?new Date(META.updatedAt).toLocaleString(AR()?'ar-DZ-u-nu-latn':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
+  return `<div class="shead"><div class="tx"><h2>${esc(T('upd_app'))}</h2><p class="lead">${esc(T('upd_app_s'))}</p></div><button class="round press" data-close aria-label="Close">${ic('x','s')}</button></div>
+  <dl class="facts" style="margin-top:8px"><div><dt>${esc(T('data_upd'))}</dt><dd>${esc(when)} · ${esc(META.by||'Claude')}</dd></div><div><dt>${esc(T('checked_at'))}</dt><dd>${FRESH?esc(new Date(FRESH).toLocaleTimeString(AR()?'ar-DZ-u-nu-latn':'en-GB',{hour:'2-digit',minute:'2-digit'})):esc(T('offline_s'))}</dd></div></dl>
+  <button class="btn b-pri w press" style="margin-top:12px" data-refresh>${ic('sync')}${esc(T('refresh'))}</button>
+  <div class="lab2">${esc(T('upd'))}</div><p class="muted" style="font-size:14px">${esc(T('upd_s'))}</p>
+  ${['claude','gpt'].map(k=>`<div class="g pad" style="margin-top:12px"><button class="btn ${k==='claude'?'b-claude':'b-gpt'} w press" data-ask="${k}">${ic('copy')}${esc(T(k==='claude'?'ask_c':'ask_o'))}</button><pre class="tpl" style="margin-top:10px">${esc(MSG[k]())}</pre></div>`).join('')}`;
+}
+function instSheet(){return `<div class="shead"><div class="tx"><h2>${esc(T('install'))}</h2></div><button class="round press" data-close aria-label="Close">${ic('x','s')}</button></div>
+  <div class="lab2">Android · Chrome</div><p>${esc(T('inst_and'))}</p><div class="lab2">iPhone · Safari</div><p>${esc(T('inst_ios'))}</p><p class="note">${esc(T('inst_note'))}</p>`}
+function setSheet(){
+  const b=(k,v,l)=>`<button data-set="${k}:${v}" aria-pressed="${st[k]===v}">${esc(l)}</button>`;
+  return `<div class="shead"><div class="tx"><h2>${esc(T('settings'))}</h2></div><button class="round press" data-close aria-label="Close">${ic('x','s')}</button></div>
+  <div class="lab2">${esc(T('mode'))}</div><div class="seg">${b('mode','system',T('m_system'))}${b('mode','light',T('m_light'))}${b('mode','dark',T('m_dark'))}${b('mode','amoled',T('m_amoled'))}</div>
+  <div class="lab2">${esc(T('lang'))}</div><div class="seg">${b('lang','en','English')}${b('lang','ar','العربية')}</div>
+  <button class="btn b-gl w press" data-install>${ic('out','s')}${esc(T('install'))}</button><button class="btn b-gl w press" style="margin-top:10px" data-forget>${ic('x','s')}${esc(T('forget'))}</button>`;
+}
+let layer=null;
+function openLayer(kind,arg){layer=[kind,arg];$('layer').innerHTML=`<div class="scrim" data-close></div><div class="sheet" role="dialog" aria-modal="true"><div class="handle"></div>${kind==='stage'?stageSheet(arg):kind==='update'?updSheet():kind==='install'?instSheet():setSheet()}</div>`;$('layer').querySelector('.sheet button,.sheet a')?.focus()}
+function closeLayer(){layer=null;$('layer').innerHTML=''}
+let tt=0;function toast(m){clearTimeout(tt);let e=document.querySelector('.toast');if(!e){e=document.createElement('div');e.className='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=m;tt=setTimeout(()=>e.remove(),1800)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast(T('copied'))}catch(e){toast(AR()?'تعذر النسخ؛ حدد النص وانسخه.':'Copy was blocked; select the text and copy it.')}}
+
+function lockScreen(){return `<div class="hero"><div class="kick">AROS</div><div class="name" style="margin-top:10px">${esc(T('lock_t'))}</div><div class="sub">${esc(T(LOADERR==='wrong'?'lock_wrong':LOADERR==='offline'?'lock_off':'lock_s'))}</div></div>
+<form id="keyf" style="margin-top:18px"><label for="keyin" class="lab2" style="display:block">${esc(T('key'))}</label><input id="keyin" type="password" autocomplete="off" style="width:100%;height:48px;font-size:16px;padding:0 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:2px"><button class="btn b-pri w" style="margin-top:12px" type="submit">${esc(T('unlock'))}</button></form>`}
+function render(){applyPrefs();if(!READY){$('top').innerHTML=`<div class="t2"><h1>${esc(T('hello'))}</h1></div>`;$('nav').innerHTML='';$('main').innerHTML=lockScreen();return}top();nav();$('main').innerHTML=({home,pipeline,article,team})[st.screen]();if(layer)openLayer(layer[0],layer[1])}
+function go(s){st.screen=s;if(location.hash!=='#'+s)history.replaceState(null,'','#'+s);closeLayer();render();scrollTo(0,0)}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-go],[data-layer],[data-stage],[data-filter],[data-close],[data-ask],[data-copytpl],[data-set],[data-refresh],[data-install],[data-forget]');if(!t)return;
+  const d=t.dataset;
+  if(d.go)go(d.go);
+  else if(d.layer)openLayer(d.layer);
+  else if(d.stage)openLayer('stage',+d.stage);
+  else if(d.filter){st.filter=d.filter;render()}
+  else if('close' in d)closeLayer();
+  else if(d.ask)copy(MSG[d.ask]());
+  else if(d.copytpl)copy(S.find(s=>s.n===+d.copytpl).tpl);
+  else if('refresh' in d){t.disabled=true;load().then(ok=>{render();toast(T(ok?'refreshed':'offline_s'))})}
+  else if('install' in d){if(instEvt){instEvt.prompt();instEvt=null}else openLayer('install')}
+  else if('forget' in d){LS.set('aros-key','');KEY='';READY=false;closeLayer();render()}
+  else if(d.set){const[k,v]=d.set.split(':');st[k]=v;render()}
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&layer)closeLayer()});
+const fromHash=()=>{const h=location.hash.slice(1);if(['home','pipeline','article','team'].includes(h)&&h!==st.screen){st.screen=h;render()}};
+addEventListener('hashchange',fromHash);
+new MutationObserver(()=>{if(st.mode==='system')applyPrefs()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(st.mode==='system')applyPrefs()});
+addEventListener('claude:export',e=>e.detail?.setRows?.('#main',S.map(s=>({Stage:s.n,Name:s.en,Status:s.st,Lead:s.lead,Engine:s.engine,Tools:s.tools.join(', '),Models:s.models.map(m=>m[0]+': '+m[1]).join('; '),Template:s.tpl}))));
+{const h=location.hash.slice(1);if(['home','pipeline','article','team'].includes(h))st.screen=h}
+render();
+load().then(render);
+document.addEventListener('submit',async e=>{if(e.target.id!=='keyf')return;e.preventDefault();KEY=$('keyin').value.trim();if(await load(false)||await load()){LS.set('aros-key',KEY)}render()});
+let instEvt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body></html>
