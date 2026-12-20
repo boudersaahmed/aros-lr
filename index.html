@@ -172,6 +172,15 @@ html[dir=rtl] .sheet{animation:none}
 .dec{padding:14px 0;border-top:1px solid var(--sep)}
 .dec h3{font:600 17px/1.35 var(--serif)}
 .dec p{margin-top:4px;color:var(--ink2);font-size:14.5px}
+.dec ol{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.dec li{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--sep);font-size:14.5px}
+.dec li.rec{border-color:var(--acc)}
+.dec li .k{font:600 13px/1.5 var(--serif);color:var(--ink3);min-width:16px}
+.dec li .r{margin-inline-start:auto;color:var(--acc);font-size:12px;font-weight:600;white-space:nowrap}
+.dec .st{margin-top:8px;font-size:12.5px;color:var(--ink3)}
+.dec .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn-a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.btn-a.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <header class="top" id="top"></header>
@@ -218,7 +227,7 @@ home:'Home',pipeline:'Pipeline',article:'Article',team:'AI team',sync:'Sync',
 hello:'AROS literature reviews',sub_n:'article in progress',
 cur:'Current article',stage:'Stage',of:'of',next:'Next move',
 st_done:'Stages done',st_rev:'Sources with DOI',st_sync:'Sync entries',st_dec:'Decisions open',
-dec_wait:'decisions are waiting for you',dec_how:'Claude asks you each one on a decision card in the chat.',
+dec_wait:'decisions are waiting for you',needs:'Needs your decision',answer:'Answer in Claude',openf:'Open the file',recd:'Recommended',norec:'No recommendation yet',cardready:'Card is in the Claude chat',cardlater:'Card comes later',dec_how:'Claude asks you each one on a decision card in the chat.',
 articles:'Your articles',see:'See all',ai:'Claude and ChatGPT',last:'Last sync',entries:'sync entries',
 role_c:'Audits, verifies, synthesises',role_o:'Drafts, Litmaps, policy checks',
 coming:'Open tasks',stages:'The eleven stages',stages_sub:'Tap a stage to see who leads it, the engine, the tools, the AI models and a template to start from.',
@@ -237,7 +246,7 @@ home:'الرئيسية',pipeline:'المراحل',article:'المقال',team:'�
 hello:'مراجعات AROS الأدبية',sub_n:'مقال قيد الإنجاز',
 cur:'المقال الحالي',stage:'المرحلة',of:'من',next:'خطوتك التالية',
 st_done:'مراحل منجزة',st_rev:'مصادر بـ DOI',st_sync:'سجلات مزامنة',st_dec:'قرارات مفتوحة',
-dec_wait:'قرارات تنتظرك',dec_how:'يطرح Claude كل قرار عليك في بطاقة قرار داخل المحادثة.',
+dec_wait:'قرارات تنتظرك',needs:'تحتاج قرارك',answer:'أجب في Claude',openf:'افتح الملف',recd:'موصى به',norec:'لا توصية بعد',cardready:'البطاقة في محادثة Claude',cardlater:'تأتي البطاقة لاحقا',dec_how:'يطرح Claude كل قرار عليك في بطاقة قرار داخل المحادثة.',
 articles:'مقالاتك',see:'عرض الكل',ai:'Claude وChatGPT',last:'آخر مزامنة',entries:'سجلات',
 role_c:'يدقق ويتحقق ويركّب',role_o:'يكتب المسودات وLitmaps وفحص السياسات',
 coming:'مهام مفتوحة',stages:'المراحل الإحدى عشرة',stages_sub:'اضغط على مرحلة لترى من يقودها، والمحرك، والأدوات، ونماذج الذكاء، وقالبا للبدء.',
@@ -254,6 +263,10 @@ overlap:'التداخل',decisions:'قرارات تنتظرك',doi_rule:'قاع�
 
 /* ---------- data: loaded from data.enc.json, decrypted with your key ---------- */
 let ART,PH,S,SYNC,TASKS,DEC,TOOLS,ENG,META={},doneN=0,cur=null,READY=false,LOADERR='',FRESH=0;
+const CHAT='https://claude.ai/code/project/chan_01CGyXKAnpyovmcWbW56kCQq';
+function decCard(d){const x=d[4]||{};const o=(x.opts||[]).map((op,i)=>`<li class="${i===x.rec?'rec':''}"><span class="k">${i+1}</span><span>${esc(AR()?op[1]:op[0])}</span>${i===x.rec?`<span class="r">${esc(T('recd'))}</span>`:''}</li>`).join('');
+ const st=x.opts?(x.rec==null?T('norec')+' · ':'')+(x.card?T('cardready'):T('cardlater')):'';
+ return `<div class="g dec"><h3>${esc(AR()?d[1]:d[0])}</h3><p>${esc(AR()?d[3]:d[2])}</p>${o?`<ol>${o}</ol>`:''}${st?`<div class="st">${esc(st)}</div>`:''}<div class="acts"><a class="btn-a pri" href="${CHAT}" target="_blank" rel="noopener">${esc(T('answer'))}</a>${x.file?`<a class="btn-a" href="${drive(x.file)}" target="_blank" rel="noopener">${esc(T('openf'))}</a>`:''}</div></div>`}
 function setData(d){({ART,PH,S,SYNC,TASKS,DEC,TOOLS,ENG}=d);META=d.meta||{};doneN=S.filter(s=>s.st==='done'||s.st==='cond').length;cur=S.find(s=>s.st==='now')||S.find(s=>s.st==='todo')||S[S.length-1];READY=true}
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function decrypt(env,pass){const te=new TextEncoder();const base=await crypto.subtle.importKey('raw',te.encode(pass),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(env.salt),iterations:env.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);let pt;try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(env.iv)},key,b64(env.ct))}catch(e){throw new Error('wrong_key')}return JSON.parse(new TextDecoder().decode(pt))}
@@ -307,7 +320,7 @@ function home(){
   const arts=`<div class="hs"><button class="g mini press" data-go="article"><span style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="pill p-br">${esc(ART.id)}</span><span class="faint" style="font-size:12px">${doneN}/${S.length}</span></span><span class="c">${esc(ART.journal)}</span><span class="p">${esc(tx(ART.title))}</span><span style="margin-top:auto;padding-top:6px">${pill(cur)}</span></button>
    <div class="g mini"><span class="pill p-mute" style="align-self:flex-start">LR-002</span><span class="c">${esc(T('next_art'))}</span><span class="p">${esc(T('next_art_s'))}</span></div></div>`;
   const tasks=TASKS.map(t=>`<div class="row">${who(t[0])}<span class="tx"><span class="t">${esc(AR()?t[2]:t[1])}</span></span></div>`).join('');
-  return `${hero}${stats}${dec}${upCard()}
+  return `${hero}${stats}${dec}<div class="sec"><h2>${ic('scales')}${esc(T('needs'))}</h2></div>${DEC.map(decCard).join('')}${upCard()}
   <div class="sec"><h2>${ic('book')}${esc(T('articles'))}</h2></div>${arts}
   <div class="sec"><h2>${ic('team')}${esc(T('ai'))}</h2><button class="link" data-go="team">${esc(T('see'))}${ic('caret','s flip')}</button></div>${duo()}
   <div class="sec"><h2>${ic('steps')}${esc(T('coming'))}</h2></div><div class="g list">${tasks}</div>
@@ -357,7 +370,7 @@ function team(){
   <div class="sec"><h2>${ic('seal')}${esc(T('rules'))}</h2></div>
   <div class="g list">${(AR()?['إلحاق فقط: ملفات جديدة دائما، ولا تعديل للملفات الأصلية.','تمييز المقترح عن القرار المعتمد في كل ملف.','تحكيم مستقل: كل نموذج يراجع دون رؤية حكم الآخر حين يُطلب فحص أعمى.','لا اختلاق لمراجع أو نتائج، ولا ادعاء لعمليات لم تُنفذ.','الاستشهاد بين دراستين ليس دليلا على توافق نتائجهما.']:['Append-only: always new files, never edits to originals.','Every file separates proposals from approved decisions.','Independent review: each model judges without seeing the other\'s verdict when a blind check is asked.','No invented references or results, no claimed operations that did not run.','A citation between two studies is not evidence they agree.']).map(r=>`<div class="row">${ic('check','s')}<span class="tx"><span class="s" style="color:var(--ink)">${esc(r)}</span></span></div>`).join('')}</div>
   <div class="sec"><h2>${ic('scales')}${esc(T('decisions'))}</h2></div>
-  ${DEC.map(d=>`<div class="g dec"><h3>${esc(AR()?d[1]:d[0])}</h3><p>${esc(AR()?d[3]:d[2])}</p></div>`).join('')}
+  ${DEC.map(decCard).join('')}
   <p class="note" style="margin-top:0">${esc(T('dec_how'))}</p>
   <div class="sec"><h2>${ic('bulb')}${esc(T('tools_t'))}</h2></div>
   <div class="g pad">${ENG.map(e=>`<div class="model"><span class="pill p-new">${esc(e[0])}</span><span class="tx"><span>${esc(AR()?e[2]:e[1])}</span></span></div>`).join('')}${TOOLS.map(t=>`<div class="model"><span class="pill ${t[4]}">${esc(t[1])}</span><span class="tx"><b>${esc(t[0])}</b><span>${esc(AR()?t[3]:t[2])}</span></span></div>`).join('')}</div>
