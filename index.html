@@ -219,6 +219,7 @@ html[dir=rtl] .sheet{animation:none}
 .cin{width:100%;height:46px;font-size:16px;padding:0 12px;border:1px solid var(--sep);background:var(--bg);color:var(--ink);border-radius:2px}
 [data-cflag][aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
 .sheet.wide{width:min(100%,680px)}
+.au{margin-top:14px;padding:12px 14px;border:1px solid var(--acc);border-inline-start-width:3px}.auh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.auh b{font:600 16px/1.3 var(--serif);margin-inline-end:4px}.au p{margin-top:8px;font-size:14.5px;line-height:1.55}.aus{margin-top:8px;font-size:12.5px;color:var(--ink3)}
 .cneed{margin-top:14px;padding:12px 14px;background:var(--field);border-inline-start:3px solid var(--ok);font-size:13.5px;line-height:1.5}.cneed ul{margin:6px 0 0;padding-inline-start:18px}.cneed li{margin-top:4px}
 </style></head><body>
 <header class="top" id="top"></header>
@@ -378,7 +379,7 @@ function pipeline(){
   <ol class="g vs">${list.map(s=>`${PH[s.n]?`<li class="ph">${esc(tx(PH[s.n]))}</li>`:''}<li class="${s.st==='done'||s.st==='cond'?'on':s.st==='now'?'now':''}"><button class="press" data-stage="${s.n}">
    <span class="mk">${s.n}</span>
    <span><span class="t">${esc(tx(s))}</span><span class="s">${esc(s.lead)}</span>
-   <span class="tags">${pill(s)}<span class="pill p-new">${esc(s.engine)}</span>${s.models.slice(0,2).map(m=>`<span class="pill p-mute">${esc(m[0])}</span>`).join('')}</span></span>
+   <span class="tags">${pill(s)}${(s.au&&s.au.g||[]).map(g=>`<span class="pill p-br">${esc(g)}</span>`).join('')}<span class="pill p-new">${esc(s.engine)}</span>${s.models.slice(0,2).map(m=>`<span class="pill p-mute">${esc(m[0])}</span>`).join('')}</span></span>
    ${ic('caret','chev flip')}</button></li>`).join('')}</ol>`;
 }
 function article(){
@@ -418,10 +419,12 @@ function team(){
 }
 
 /* ---------- sheets ---------- */
+const authBox=s=>{const a=s.au;if(!a)return'';const ok=a.ok;return `<div class="au"><div class="auh"><b>${esc(AR()?'دور المؤلف':'Author\'s role')}</b>${a.a1?`<span class="pill p-br">A1 · ${esc(AR()?'يكتب المؤلف أولا':'author writes first')}</span>`:''}${(a.g||[]).map(g=>`<span class="pill p-new">ACADEFENCE ${esc(g)}</span>`).join('')}</div><p>${esc(AR()?a.ar:a.en)}</p><div class="aus">${esc(AR()?'مرحلة D002':'D002 stage')}: ${esc(a.d2)} · ${ok?esc(AR()?'معتمد':'Approved'):esc(AR()?'مقترح (PROP-C005)، بانتظار الاعتماد':'Proposed (PROP-C005), awaiting approval')}</div></div>`};
 function stageSheet(n){
   const s=S.find(x=>x.n===n);
   return `<div class="shead"><span class="mk" style="border-color:var(--brown);color:var(--brown)">${s.n}</span><div class="tx"><h2>${esc(tx(s))}</h2><div style="margin-top:6px">${pill(s)}</div></div><button class="round press" data-close aria-label="Close">${ic('x','s')}</button></div>
   <p class="lead">${esc(tx(s.d))}</p>
+  ${authBox(s)}
   <div class="g pad" style="margin-top:14px"><dl class="facts">
    <div><dt>${esc(T('lead'))}</dt><dd>${esc(s.lead)}</dd></div>
    <div><dt>${esc(T('engine'))}</dt><dd>${esc(s.engine)}</dd></div>
