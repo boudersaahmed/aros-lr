@@ -182,6 +182,44 @@ html[dir=rtl] .sheet{animation:none}
 .btn-a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
 .btn-a.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* calibration */
+.cprog{height:6px;background:var(--field);border:1px solid var(--sep);margin-top:14px}.cprog i{display:block;height:100%;background:var(--ok)}
+.cmeta{font-size:13.5px;color:var(--ink2);margin-top:6px}.cmeta b{color:var(--ok);font-size:15px}
+.acts2{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.acts2 .btn{flex:1}
+.btn[disabled]{opacity:.4}
+.clist{margin-top:12px;border-top:1px solid var(--rule)}
+.crow{display:flex;gap:10px;align-items:center;width:100%;padding:11px 2px;border-bottom:1px solid var(--sep);text-align:start;min-height:52px}
+.crow.ok{background:color-mix(in srgb,var(--ok) 7%,transparent)}
+.cchk{width:22px;height:22px;flex:none;display:grid;place-items:center;border:1px solid var(--sep);border-radius:50%}
+.crow.ok .cchk{background:var(--ok);border-color:var(--ok);color:var(--bg)}.cchk .i{width:13px;height:13px}
+.cid{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--ink3);flex:none}
+.ct{flex:1;min-width:0;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cc{flex:none;font:600 12px/1 ui-monospace,Menlo,monospace;padding:5px 6px;border:1px solid currentColor;border-radius:2px}
+.cc.inc{color:var(--ok)}.cc.may{color:var(--warn)}.cc.exc{color:var(--bad)}.cc.none{color:var(--ink3);border-color:transparent}
+.cflag{color:var(--acc);flex:none}
+.cnav,.cnav2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}.cnav2 .btn{flex:1}
+.cnav2{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom,0px));background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--sep)}
+.crec{margin-top:14px;padding-top:14px;border-top:1px solid var(--rule);text-align:left}
+.cdone{display:inline-flex;gap:6px;align-items:center;color:#fff;background:var(--ok);padding:4px 10px;border-radius:2px;font-size:13px;font-weight:600;margin-bottom:10px}
+.cm{font-size:12.5px;color:var(--ink3)}
+.crec h3{font:600 20px/1.3 var(--serif);margin-top:6px}
+.cab{margin-top:12px;font-size:15px;line-height:1.6;color:var(--ink)}
+.crit{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-bottom:1px solid var(--sep);font-size:14px}
+.tri{display:flex;gap:6px}.tri.wrap{flex-wrap:wrap}.tri.wrap button{flex:1 1 30%}
+.tri button{flex:1;min-height:38px;padding:0 10px;border:1px solid var(--sep);font-size:13.5px;border-radius:2px}
+.tri button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.codes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.code{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border:1px solid var(--sep);border-radius:2px;text-align:start;min-height:56px}
+.code b{font:700 13px/1.2 ui-monospace,Menlo,monospace}.code span{font-size:13.5px;line-height:1.3}.code small{font-size:12px;color:var(--ink3);line-height:1.35;margin-top:2px}
+.code.inc b{color:var(--ok)}.code.may b{color:var(--warn)}.code.exc b{color:var(--bad)}
+.code.inc,.code.may{grid-column:1/-1}
+.code[aria-pressed=true]{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.code[aria-pressed=true] b::after{content:" \2713"}
+.cin{width:100%;height:46px;font-size:16px;padding:0 12px;border:1px solid var(--sep);background:var(--bg);color:var(--ink);border-radius:2px}
+[data-cflag][aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
+.sheet.wide{width:min(100%,680px)}
+.cneed{margin-top:14px;padding:12px 14px;background:var(--field);border-inline-start:3px solid var(--ok);font-size:13.5px;line-height:1.5}.cneed ul{margin:6px 0 0;padding-inline-start:18px}.cneed li{margin-top:4px}
 </style></head><body>
 <header class="top" id="top"></header>
 <div class="navwrap"><nav class="nav" id="nav" aria-label="Main"></nav></div>
@@ -263,10 +301,11 @@ overlap:'التداخل',decisions:'قرارات تنتظرك',doi_rule:'قاع�
 
 /* ---------- data: loaded from data.enc.json, decrypted with your key ---------- */
 let ART,PH,S,SYNC,TASKS,DEC,TOOLS,ENG,META={},doneN=0,cur=null,READY=false,LOADERR='',FRESH=0;
+const calCard=()=>`<button class="g pad press" data-calib style="display:flex;gap:12px;align-items:center;width:100%;margin-top:12px;border:1px solid var(--ok)"><span class="ico" style="color:var(--ok)">${ic('check')}</span><span style="flex:1;min-width:0;text-align:start"><b style="font-weight:600;display:block">${esc(AR()?'المعايرة: رمّز 200 سجل':'Calibration: code the 200 records')}</b><span class="muted" style="font-size:12.5px">${typeof calibCount==='function'?calibCount():0} / 200 ${esc(AR()?'مرمّز · اضغط للمتابعة':'coded · tap to continue')}</span></span>${ic('caret','chev flip')}</button>`;
 const CHAT='https://claude.ai/code/project/chan_01CGyXKAnpyovmcWbW56kCQq';
 function decCard(d){const x=d[4]||{};const o=(x.opts||[]).map((op,i)=>`<li class="${i===x.rec?'rec':''}"><span class="k">${i+1}</span><span>${esc(AR()?op[1]:op[0])}</span>${i===x.rec?`<span class="r">${esc(T('recd'))}</span>`:''}</li>`).join('');
  const st=x.opts?(x.rec==null?T('norec')+' · ':'')+(x.card?T('cardready'):T('cardlater')):'';
- return `<div class="g dec"><h3>${esc(AR()?d[1]:d[0])}</h3><p>${esc(AR()?d[3]:d[2])}</p>${o?`<ol>${o}</ol>`:''}${st?`<div class="st">${esc(st)}</div>`:''}<div class="acts"><a class="btn-a pri" href="${CHAT}" target="_blank" rel="noopener">${esc(T('answer'))}</a>${x.file?`<a class="btn-a" href="${drive(x.file)}" target="_blank" rel="noopener">${esc(T('openf'))}</a>`:''}</div></div>`}
+ return `<div class="g dec"><h3>${esc(AR()?d[1]:d[0])}</h3><p>${esc(AR()?d[3]:d[2])}</p>${o?`<ol>${o}</ol>`:''}${st?`<div class="st">${esc(st)}</div>`:''}<div class="acts"><a class="btn-a pri" href="${CHAT}" target="_blank" rel="noopener">${esc(T('answer'))}</a>${x.calib?`<button class="btn-a pri" data-calib style="background:var(--ok);border-color:var(--ok)">${esc(AR()?'ابدأ الترميز':'Start coding')}</button>`:''}${x.file?`<a class="btn-a" href="${drive(x.file)}" target="_blank" rel="noopener">${esc(T('openf'))}</a>`:''}</div></div>`}
 function setData(d){({ART,PH,S,SYNC,TASKS,DEC,TOOLS,ENG}=d);META=d.meta||{};doneN=S.filter(s=>s.st==='done'||s.st==='cond').length;cur=S.find(s=>s.st==='now')||S.find(s=>s.st==='todo')||S[S.length-1];READY=true}
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function decrypt(env,pass){const te=new TextEncoder();const base=await crypto.subtle.importKey('raw',te.encode(pass),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(env.salt),iterations:env.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);let pt;try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(env.iv)},key,b64(env.ct))}catch(e){throw new Error('wrong_key')}return JSON.parse(new TextDecoder().decode(pt))}
@@ -320,7 +359,7 @@ function home(){
   const arts=`<div class="hs"><button class="g mini press" data-go="article"><span style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="pill p-br">${esc(ART.id)}</span><span class="faint" style="font-size:12px">${doneN}/${S.length}</span></span><span class="c">${esc(ART.journal)}</span><span class="p">${esc(tx(ART.title))}</span><span style="margin-top:auto;padding-top:6px">${pill(cur)}</span></button>
    <div class="g mini"><span class="pill p-mute" style="align-self:flex-start">LR-002</span><span class="c">${esc(T('next_art'))}</span><span class="p">${esc(T('next_art_s'))}</span></div></div>`;
   const tasks=TASKS.map(t=>`<div class="row">${who(t[0])}<span class="tx"><span class="t">${esc(AR()?t[2]:t[1])}</span></span></div>`).join('');
-  return `${hero}${stats}${dec}<div class="sec"><h2>${ic('scales')}${esc(T('needs'))}</h2></div>${DEC.map(decCard).join('')}${upCard()}
+  return `${hero}${calCard()}${stats}${dec}<div class="sec"><h2>${ic('scales')}${esc(T('needs'))}</h2></div>${DEC.map(decCard).join('')}${upCard()}
   <div class="sec"><h2>${ic('book')}${esc(T('articles'))}</h2></div>${arts}
   <div class="sec"><h2>${ic('team')}${esc(T('ai'))}</h2><button class="link" data-go="team">${esc(T('see'))}${ic('caret','s flip')}</button></div>${duo()}
   <div class="sec"><h2>${ic('steps')}${esc(T('coming'))}</h2></div><div class="g list">${tasks}</div>
@@ -415,8 +454,8 @@ function setSheet(){
   <button class="btn b-gl w press" data-install>${ic('out','s')}${esc(T('install'))}</button><button class="btn b-gl w press" style="margin-top:10px" data-forget>${ic('x','s')}${esc(T('forget'))}</button>`;
 }
 let layer=null;
-function openLayer(kind,arg){layer=[kind,arg];$('layer').innerHTML=`<div class="scrim" data-close></div><div class="sheet" role="dialog" aria-modal="true"><div class="handle"></div>${kind==='stage'?stageSheet(arg):kind==='update'?updSheet():kind==='install'?instSheet():setSheet()}</div>`;$('layer').querySelector('.sheet button,.sheet a')?.focus()}
-function closeLayer(){layer=null;$('layer').innerHTML=''}
+function openLayer(kind,arg){layer=[kind,arg];$('layer').innerHTML=`<div class="scrim" data-close></div><div class="sheet${kind==='calib'?' wide':''}" role="dialog" aria-modal="true"><div class="handle"></div>${kind==='stage'?stageSheet(arg):kind==='update'?updSheet():kind==='install'?instSheet():kind==='calib'?calibSheet():setSheet()}</div>`;$('layer').querySelector('.sheet button,.sheet a')?.focus()}
+function closeLayer(){const wasCal=layer&&layer[0]==='calib';layer=null;$('layer').innerHTML='';if(wasCal)render()}
 let tt=0;function toast(m){clearTimeout(tt);let e=document.querySelector('.toast');if(!e){e=document.createElement('div');e.className='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=m;tt=setTimeout(()=>e.remove(),1800)}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast(T('copied'))}catch(e){toast(AR()?'تعذر النسخ؛ حدد النص وانسخه.':'Copy was blocked; select the text and copy it.')}}
 
@@ -452,6 +491,101 @@ load().then(render);
 document.addEventListener('submit',async e=>{if(e.target.id!=='keyf')return;e.preventDefault();KEY=$('keyin').value.trim();if(await load(false)||await load()){LS.set('aros-key',KEY)}render()});
 let instEvt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ---------- calibration (LR-03) ---------- */
+/* AROS LR-003 calibration: the researcher codes 200 records blind, one card per record.
+   Records come from calib.enc.json (encrypted, same key as the app). Claude's codes are NOT in this app.
+   Answers are saved on this phone (localStorage 'aros-calib') and sent back as a CSV file. */
+(function(){
+const CODES=[
+ ['INC-E','Include: empirical','إدراج: تجريبية','AI + disclosure/transparency + trust outcome, consumer or communication context, empirical study or evidence review','ذكاء اصطناعي + إفصاح/شفافية + نتيجة ثقة، سياق المستهلك أو الاتصال، دراسة تجريبية أو مراجعة أدلة','inc'],
+ ['INC-C','Include: conceptual','إدراج: مفاهيمية','Conceptual or normative work on trust vs trustworthiness vs justified reliance and AI transparency (any context)','عمل مفاهيمي أو معياري عن الثقة والجدارة بالثقة والاعتماد المبرر وشفافية الذكاء الاصطناعي (أي سياق)','inc'],
+ ['MAYBE','Maybe','ربما','Cannot decide from title and abstract. When unsure, use MAYBE','لا يمكن الحسم من العنوان والملخص. عند الشك اختر MAYBE','may'],
+ ['EXC-1','Not AI','ليس ذكاء اصطناعيا','','','exc'],
+ ['EXC-2','No disclosure or transparency','لا إفصاح ولا شفافية','','','exc'],
+ ['EXC-3','No trust construct','لا مفهوم للثقة','','','exc'],
+ ['EXC-4','Empirical, not consumer context','تجريبية خارج سياق المستهلك','','','exc'],
+ ['EXC-5','Technical method only','منهج تقني فقط','','','exc'],
+ ['EXC-6','Not scholarly','ليست علمية','','','exc'],
+ ['EXC-7','Duplicate','مكررة','','','exc']];
+const CRIT=[
+ ['ai','AI involved','ذكاء اصطناعي'],
+ ['dis','Disclosure, transparency, explainability or labelling','إفصاح أو شفافية أو قابلية تفسير أو وسم'],
+ ['tru','Trust-family outcome','نتيجة من عائلة الثقة'],
+ ['con','Consumer or communication context','سياق المستهلك أو الاتصال']];
+const TYPES=[['emp','Empirical','تجريبية'],['rev','Evidence review','مراجعة أدلة'],['cnc','Conceptual / normative','مفاهيمية / معيارية'],['tec','Technical','تقنية'],['oth','Other','أخرى']];
+const TRI=[['y','Yes','نعم'],['n','No','لا'],['u','Unclear','غير واضح']];
+let REC=null,ERR='',view='list',idx=0,flt='all';
+const A=()=>AR();const t2=(en,ar)=>A()?ar:en;
+const ans=()=>LS.get('aros-calib',{});
+const save=(id,patch)=>{const a=ans();a[id]=Object.assign({},a[id]||{},patch,{at:new Date().toISOString()});LS.set('aros-calib',a)};
+const doneN=()=>{const a=ans();return REC?REC.filter(r=>a[r[0]]&&a[r[0]].c).length:Object.values(a).filter(x=>x.c).length};
+const link=r=>r[4]?'https://doi.org/'+r[4]:'https://scholar.google.com/scholar?q='+encodeURIComponent('"'+r[1]+'"');
+async function loadRec(net){
+  if(REC)return true;let env=null;
+  if(net!==false){try{const x=await fetch('calib.enc.json?t='+Date.now(),{cache:'no-store'});if(x.ok){env=await x.json();try{localStorage.setItem('aros-calib-env',JSON.stringify(env))}catch(e){}}}catch(e){}}
+  if(!env)env=LS.get('aros-calib-env',null);
+  if(!env){ERR='offline';return false}
+  try{REC=(await decrypt(env,KEY)).recs;ERR='';return true}catch(e){ERR='key';return false}}
+function head(){const n=doneN(),tot=REC?REC.length:200;
+ return `<div class="shead"><div class="tx"><div class="kick" style="color:var(--acc);font-size:12.5px;font-weight:600">LR-03 · ${t2('Calibration','المعايرة')}</div><h2>${t2('Code the 200 records','ترميز 200 سجل')}</h2></div><button class="round press" data-close aria-label="Close">${ic('x','s')}</button></div>
+ <div class="cprog"><i style="width:${(100*n/tot).toFixed(1)}%"></i></div><div class="cmeta"><b class="num">${n}</b> / ${tot} ${t2('coded · saved on this phone','مرمّز · محفوظ على هذا الهاتف')}</div>`}
+function listView(){const a=ans();
+ const f=r=>flt==='all'||(flt==='todo'?!(a[r[0]]&&a[r[0]].c):flt==='done'?!!(a[r[0]]&&a[r[0]].c):flt==='flag'?!!(a[r[0]]&&a[r[0]].f):true);
+ const fb=(k,l)=>`<button data-cf="${k}" aria-pressed="${flt===k}">${esc(l)}</button>`;
+ const firstTodo=REC.findIndex(r=>!(a[r[0]]&&a[r[0]].c));
+ return `${head()}
+ <p class="note" style="margin:10px 0 0">${t2('Blind coding: Claude coded the same records and its codes are sealed. They are shown only after you send yours. Tap any record to open it; you can come back and change a code at any time.','ترميز أعمى: رمّز Claude السجلات نفسها ورموزه مختومة، ولا تظهر إلا بعد أن ترسل رموزك. اضغط أي سجل لفتحه، ويمكنك الرجوع وتغيير الرمز في أي وقت.')}</p>
+ <div class="acts2">${firstTodo>=0?`<button class="btn b-pri press" data-cgo="${firstTodo}">${ic('rocket','s')}${firstTodo===0&&doneN()===0?t2('Start','ابدأ'):t2('Continue','تابع')}</button>`:''}<button class="btn b-gl press" data-csend ${doneN()?'':'disabled'}>${ic('out','s')}${t2('Send my codes','أرسل رموزي')}</button></div>
+ <div class="seg" style="margin-top:14px">${fb('all',t2('All','الكل'))}${fb('todo',t2('To do','المتبقي'))}${fb('done',t2('Coded','المرمّز'))}${fb('flag',t2('Marked','المعلَّم'))}</div>
+ <div class="clist">${REC.map((r,i)=>f(r)?`<button class="crow press${a[r[0]]&&a[r[0]].c?' ok':''}" data-cgo="${i}"><span class="cchk">${a[r[0]]&&a[r[0]].c?ic('check','s'):''}</span><span class="cid">${esc(r[0].slice(6))}</span><span class="ct">${esc(r[1])}</span>${a[r[0]]&&a[r[0]].f?`<span class="cflag">${ic('seal','s')}</span>`:''}<span class="cc ${a[r[0]]&&a[r[0]].c?CODES.find(c=>c[0]===a[r[0]].c)[5]:'none'}">${esc(a[r[0]]&&a[r[0]].c||'—')}</span></button>`:'').join('')}</div>`}
+function cardView(){const r=REC[idx],a=ans()[r[0]]||{};
+ const tri=(k,l)=>`<div class="crit"><span>${esc(l)}</span><div class="tri">${TRI.map(o=>`<button data-ck="${k}:${o[0]}" aria-pressed="${a[k]===o[0]}">${esc(A()?o[2]:o[1])}</button>`).join('')}</div></div>`;
+ return `${head()}
+ <div class="cnav"><button class="btn b-gl press" data-cback><span style="display:inline-flex;transform:scaleX(-1)">${ic('caret','s')}</span>${t2('All records','كل السجلات')}</button><span class="num">${idx+1} / ${REC.length}</span></div>
+ <article class="crec" dir="ltr" lang="en">
+  ${a.c?`<div class="cdone">${ic('check','s')}${t2('Checked','تم الفحص')}: <b>${esc(a.c)}</b></div>`:''}<div class="cm">${esc(r[0])} · ${esc(r[2])}${r[3]?' · '+esc(r[3]):''}</div>
+  <h3>${esc(r[1])}</h3>
+  <a class="btn b-gl press" href="${link(r)}" target="_blank" rel="noopener" style="margin-top:10px">${ic('out','s')}${r[4]?'DOI '+esc(r[4]):t2('No DOI: search the title','لا DOI: ابحث بالعنوان')}</a> <a class="btn b-gl press" href="https://drive.google.com/drive/folders/${ART.upload}" target="_blank" rel="noopener" style="margin-top:10px">${ic('folder','s')}${t2('Upload the PDF','ارفع ملف PDF')}</a>
+  <div class="cneed"><b>${t2('To include, the abstract should show','للإدراج يجب أن يُظهر الملخص')}</b><ul><li>${t2('INC-E: AI + disclosure, transparency, explainability or labelling + a trust-family outcome, in a consumer or communication context, as an empirical study or evidence review','INC-E: ذكاء اصطناعي + إفصاح أو شفافية أو قابلية تفسير أو وسم + نتيجة من عائلة الثقة، في سياق المستهلك أو الاتصال، دراسة تجريبية أو مراجعة أدلة')}</li><li>${t2('INC-C: conceptual or normative work on trust vs trustworthiness vs justified reliance and AI transparency or disclosure (any context)','INC-C: عمل مفاهيمي أو معياري عن الثقة مقابل الجدارة بالثقة والاعتماد المبرر وشفافية الذكاء الاصطناعي أو الإفصاح عنه (أي سياق)')}</li><li>${t2('Unsure from the title and abstract: MAYBE','غير متأكد من العنوان والملخص: MAYBE')}</li></ul></div>
+  <p class="cab">${esc(r[5]||t2('(No abstract in OpenAlex. Open the paper.)','(لا ملخص في OpenAlex. افتح المقال.)'))}</p>
+ </article>
+ <div class="lab2">${t2('What the abstract shows (optional)','ما يظهره الملخص (اختياري)')}</div>
+ ${CRIT.map(c=>tri(c[0],A()?c[2]:c[1])).join('')}
+ <div class="crit"><span>${t2('Study type','نوع الدراسة')}</span><div class="tri wrap">${TYPES.map(o=>`<button data-ck="typ:${o[0]}" aria-pressed="${a.typ===o[0]}">${esc(A()?o[2]:o[1])}</button>`).join('')}</div></div>
+ <div class="lab2">${t2('Your code','رمزك')}</div>
+ <div class="codes">${CODES.map(c=>`<button class="code ${c[5]}" data-cc="${c[0]}" aria-pressed="${a.c===c[0]}"><b>${c[0]}</b><span>${esc(A()?c[2]:c[1])}</span>${c[3]?`<small>${esc(A()?c[4]:c[3])}</small>`:''}</button>`).join('')}</div>
+ <label class="lab2" for="creason">${t2('Reason (optional)','السبب (اختياري)')}</label>
+ <input id="creason" class="cin" value="${esc(a.r||'')}" placeholder="${t2('A few words','بضع كلمات')}" autocomplete="off">
+ <button class="btn b-gl w press" style="margin-top:10px" data-cflag aria-pressed="${!!a.f}">${ic('seal','s')}${a.f?t2('Marked to come back to','معلَّم للرجوع إليه'):t2('Mark to come back to later','علِّم للرجوع إليه لاحقا')}</button>
+ <div class="cnav2"><button class="btn b-gl press" data-cgo="${idx-1}" ${idx?'':'disabled'}>${t2('Previous','السابق')}</button><button class="btn b-pri press" data-cgo="${idx+1<REC.length?idx+1:-1}">${idx+1<REC.length?t2('Next','التالي'):t2('Finish','إنهاء')}</button></div>`}
+function body(){if(!REC)return `${head()}<p class="note">${ERR==='offline'?t2('Connect to the internet once to download the records.','اتصل بالإنترنت مرة واحدة لتنزيل السجلات.'):ERR==='key'?t2('The key does not open the records.','المفتاح لا يفتح السجلات.'):t2('Loading the records…','جار تحميل السجلات…')}</p>`;return view==='card'?cardView():listView()}
+function csv(){const a=ans(),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const rows=[['rec_id','researcher_code','researcher_reason','ai','disclosure','trust','consumer_context','study_type','marked','coded_at']];
+ REC.forEach(r=>{const x=a[r[0]]||{};rows.push([r[0],x.c||'',x.r||'',x.ai||'',x.dis||'',x.tru||'',x.con||'',x.typ||'',x.f?'yes':'',x.c?x.at:''])});
+ return rows.map(r=>r.map(q).join(',')).join('\r\n')}
+async function send(){const n=doneN();const d=new Date().toISOString().slice(0,10).replace(/-/g,'');
+ const name=`AROS_LR001_LR03_CALIB200_RESEARCHER_CODES_${d}_${n}of${REC.length}.csv`;const blob=new Blob(['\ufeff'+csv()],{type:'text/csv'});
+ const file=new File([blob],name,{type:'text/csv'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});return}catch(e){if(e.name==='AbortError')return}}
+ const u=URL.createObjectURL(blob),el=document.createElement('a');el.href=u;el.download=name;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+ toast(t2('File saved. Upload it to Drive 04_Evidence or send it in the Claude chat.','حُفظ الملف. ارفعه إلى 04_Evidence في Drive أو أرسله في محادثة Claude.'))}
+function paint(keepScroll){const sh=document.querySelector('#layer .sheet');if(!sh)return;const y=sh.scrollTop;sh.innerHTML='<div class="handle"></div>'+body();if(keepScroll)sh.scrollTop=y;else sh.scrollTop=0}
+window.calibSheet=()=>{if(!REC)loadRec().then(()=>paint());return body()};
+window.calibOpen=()=>{view='list';openLayer('calib')};
+window.calibCount=()=>doneN();
+document.addEventListener('click',e=>{const t=e.target.closest('[data-cgo],[data-cback],[data-ck],[data-cc],[data-cf],[data-csend],[data-cflag],[data-calib]');if(!t||t.disabled)return;const d=t.dataset;
+ if('calib' in d){calibOpen();return}
+ if(d.cgo!=null){const i=+d.cgo;if(i<0){view='list';paint()}else{idx=i;view='card';paint()}}
+ else if('cback' in d){view='list';paint()}
+ else if(d.cf){flt=d.cf;paint(true)}
+ else if(d.ck){const[k,v]=d.ck.split(':');const cur=(ans()[REC[idx][0]]||{})[k];save(REC[idx][0],{[k]:cur===v?'':v});paint(true)}
+ else if(d.cc){save(REC[idx][0],{c:d.cc});paint(true)}
+ else if('cflag' in d){const x=ans()[REC[idx][0]]||{};save(REC[idx][0],{f:!x.f});paint(true)}
+ else if('csend' in d)send();
+});
+document.addEventListener('input',e=>{if(e.target.id==='creason'&&REC)save(REC[idx][0],{r:e.target.value.slice(0,300)})});
+})();
+
 }
 </script>
 </body></html>
